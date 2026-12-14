@@ -1,0 +1,31 @@
+package com.myapp.blog_backend.common;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler  {
+    @ExceptionHandler(EmailAlreadyExist.class)
+    public ProblemDetail handleEmailExist(EmailAlreadyExist ex){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                ex.getMessage()
+        );
+        problemDetail.setProperty("errorCode" , "Email_already_exist");
+        return problemDetail;
+    }
+    // thrown by @Valid in controller
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ProblemDetail handleValidation(MethodArgumentNotValidException exception){
+        String msg = exception.getBindingResult().getFieldErrors().getFirst().getDefaultMessage();
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                msg
+        );
+        problemDetail.setProperty("errorCode" , "validation_failed");
+        return problemDetail;
+    }
+}
