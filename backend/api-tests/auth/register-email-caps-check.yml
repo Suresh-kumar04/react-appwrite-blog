@@ -1,0 +1,24 @@
+info:
+  name: register-email-caps-check
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://localhost:8080/api/auth/register
+  body:
+    type: json
+    data: |-
+      {
+        "name" : "test3",
+        "email" :  "TEst@mail.com",
+        "password" : "passss999999990"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

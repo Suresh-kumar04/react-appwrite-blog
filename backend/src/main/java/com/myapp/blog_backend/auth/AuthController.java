@@ -1,5 +1,6 @@
 package com.myapp.blog_backend.auth;
 
+import com.myapp.blog_backend.auth.dto.LoginRequest;
 import com.myapp.blog_backend.auth.dto.RegisterRequest;
 import com.myapp.blog_backend.auth.dto.UserResponse;
 import jakarta.validation.Valid;
@@ -22,4 +23,12 @@ public class AuthController {
     public UserResponse register(@Valid @RequestBody RegisterRequest request){
         return authService.register(request);
     }
+    @PostMapping("/login")
+    @ResponseStatus(HttpStatus.OK)
+    public UserResponse login(@Valid @RequestBody LoginRequest request){
+        return authService.login(request);
+    }
 }
+
+
+

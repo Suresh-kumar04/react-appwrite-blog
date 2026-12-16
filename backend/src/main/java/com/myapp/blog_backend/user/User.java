@@ -10,7 +10,7 @@ import java.time.Instant;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false , length = 100)
     private String name;
@@ -25,6 +25,14 @@ public class User {
     @Column(name = "created_at" ,nullable = false ,updatable = false)
     private Instant createdAt;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false , length = 20)
+    private Role role;
+
+    public Role getRole() {
+        return role;
+    }
+
     public User(){
 
     }
@@ -33,9 +41,10 @@ public class User {
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
+        this.role = Role.USER;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 

@@ -1,0 +1,23 @@
+info:
+  name: login-invalid-email
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:8080/api/auth/login
+  body:
+    type: json
+    data: |-
+      {
+        "email" : "sk@gmail.com",
+        "password" : "password1fg09392"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
