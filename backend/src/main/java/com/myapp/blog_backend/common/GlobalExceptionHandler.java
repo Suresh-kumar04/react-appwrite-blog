@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler  {
-    @ExceptionHandler(EmailAlreadyExist.class)
-    public ProblemDetail handleEmailExist(EmailAlreadyExist ex){
+    @ExceptionHandler(EmailAlreadyExistException.class)
+    public ProblemDetail handleEmailExist(EmailAlreadyExistException ex){
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT,
                 ex.getMessage()

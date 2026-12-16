@@ -1,7 +1,7 @@
 package com.myapp.blog_backend.common;
 
-public class EmailAlreadyExist extends RuntimeException {
-    public EmailAlreadyExist()
+public class EmailAlreadyExistException extends RuntimeException {
+    public EmailAlreadyExistException()
     {
         super("Email is already registered.Try logging in");
     }
