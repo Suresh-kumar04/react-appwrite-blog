@@ -1,0 +1,23 @@
+info:
+  name: posts-no-token
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/api/posts
+  body:
+    type: json
+    data: |-
+      {
+        "title":"test-post",
+        "content" : "Hello world"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,26 @@
+info:
+  name: posts-valid-token
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8080/api/posts
+  body:
+    type: json
+    data: |-
+      {
+        "title" : "test-posts",
+        "content" : "<h1>hello world</h1>"
+        
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5Nzc4NjMyNiwiZXhwIjoxNzk3Nzg3MjI2fQ.Kl0rKJnzLeHvQwFx7Zez2qHiCq07jLIeXcvgII-3hEU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

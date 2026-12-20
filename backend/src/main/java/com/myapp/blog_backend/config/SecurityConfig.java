@@ -25,6 +25,13 @@ public class SecurityConfig {
     AuthenticationManager authenticationManager (AuthenticationConfiguration configuration){
         return configuration.getAuthenticationManager();
     }
+    //Spring Boot automatically registers Spring-managed Filter beans with the servlet container (Tomcat)
+    //because of extends OncePerRequestFilter.
+    //Spring Security also maintains its own filter chain.
+    //When a JWT filter is added using http.addFilterBefore(),
+    // it can be registered in two places:
+    //Servlet container filter chain.
+    //Spring Security filter chain hence manually disable it using registration.setEnabled(false);
     @Bean
     FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter filter){
         FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);

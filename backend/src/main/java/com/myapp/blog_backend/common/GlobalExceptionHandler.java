@@ -39,4 +39,14 @@ public class GlobalExceptionHandler  {
         problemDetail.setProperty("errorCode","invalid_credentials");
         return problemDetail;
     }
+
+    @ExceptionHandler(InvalidPostException.class)
+    public ProblemDetail handleInvalidPostContent(InvalidPostException ex){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                ex.getMessage()
+        );
+        problemDetail.setProperty("errorCode","invalid_post_content");
+        return problemDetail;
+    }
 }
