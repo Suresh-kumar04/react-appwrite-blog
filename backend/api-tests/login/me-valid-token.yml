@@ -1,0 +1,18 @@
+info:
+  name: me-valid-token
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: http://localhost:8080/api/users/me
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5Nzc2ODU0MywiZXhwIjoxNzk3NzY5NDQzfQ.7ZAQT0oFkcAGFa8xhKZJcu2J3a583RjUaXntkhcD9jA
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
