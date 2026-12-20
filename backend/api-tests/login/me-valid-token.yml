@@ -8,7 +8,7 @@ http:
   url: http://localhost:8080/api/users/me
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5Nzc2ODU0MywiZXhwIjoxNzk3NzY5NDQzfQ.7ZAQT0oFkcAGFa8xhKZJcu2J3a583RjUaXntkhcD9jA
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5Nzc3MjUzMCwiZXhwIjoxNzk3NzczNDMwfQ.7Cj0nbOBAwhuM4rE7RCwRPMqZPM7tE0aqVVFu-4P7Gk
 
 settings:
   encodeUrl: true
