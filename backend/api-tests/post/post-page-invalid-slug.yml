@@ -1,0 +1,16 @@
+info:
+  name: post-page-invalid-slug
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: http://localhost:8080/api/posts/dummy
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

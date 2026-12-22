@@ -4,6 +4,11 @@ import com.myapp.blog_backend.post.dto.CreatePostRequest;
 import com.myapp.blog_backend.post.dto.PostResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,10 +22,26 @@ public class PostController {
     public PostController(PostService postService) {
         this.postService = postService;
     }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PostResponse create(@AuthenticationPrincipal UserDetails principal,
                                @Valid @RequestBody CreatePostRequest request){
         return postService.create(principal.getUsername(),request);
     }
+
+    @GetMapping
+    //wraps page as json
+    public PagedModel<PostResponse> getAll(
+            @PageableDefault(size = 10,sort = "createdAt",direction = Sort.Direction.DESC)
+            Pageable pageable){//mvc sees pageable-> pases pageRequest obj using PageableHandlerMethodArgumentResolver
+    // It creates a PageRequest from HTTP query parameters or the defaults above.
+        return new PagedModel<>(postService.getAll(pageable));
+    }
+
+    @GetMapping("/{slug}")
+    public PostResponse getBySlug(@PathVariable String slug){
+        return postService.getBySlug(slug);
+    }
+
 }

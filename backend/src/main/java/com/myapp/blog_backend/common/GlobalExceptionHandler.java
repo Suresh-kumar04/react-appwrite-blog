@@ -49,4 +49,13 @@ public class GlobalExceptionHandler  {
         problemDetail.setProperty("errorCode","invalid_post_content");
         return problemDetail;
     }
+    @ExceptionHandler(PostNotFoundException.class)
+    public ProblemDetail handlePostNotFound(PostNotFoundException ex){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND,
+                ex.getMessage()
+        );
+        problemDetail.setProperty("errorCode","post_not_found");
+        return problemDetail;
+    }
 }

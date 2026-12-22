@@ -3,10 +3,13 @@ package com.myapp.blog_backend.post;
 import com.github.slugify.Slugify;
 import com.myapp.blog_backend.common.HtmlSanitizer;
 import com.myapp.blog_backend.common.InvalidPostException;
+import com.myapp.blog_backend.common.PostNotFoundException;
 import com.myapp.blog_backend.post.dto.CreatePostRequest;
 import com.myapp.blog_backend.post.dto.PostResponse;
 import com.myapp.blog_backend.user.User;
 import com.myapp.blog_backend.user.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +39,19 @@ public class PostService {
         Post post = new Post(author ,title, uniqueSlugGenerator(title),content,request.featuredImage()
         ,status);
         return PostResponse.from(postRepository.save(post));
+    }
+
+    @Transactional(readOnly = true)
+    public Page<PostResponse> getAll(Pageable pageable){
+        Page<Post> posts = postRepository.findByStatus(PostStatus.ACTIVE , pageable);
+        return posts.map(post -> PostResponse.from(post));
+    }
+
+    @Transactional(readOnly = true)
+    public PostResponse getBySlug(String slug){
+        Post post = postRepository.findBySlugAndStatus(slug,PostStatus.ACTIVE)
+                .orElseThrow(() -> new PostNotFoundException("post not found " +slug));
+        return PostResponse.from(post);
     }
 
     private String uniqueSlugGenerator(String title){

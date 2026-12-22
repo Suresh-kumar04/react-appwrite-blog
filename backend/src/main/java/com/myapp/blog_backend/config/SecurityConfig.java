@@ -5,6 +5,7 @@ import com.myapp.blog_backend.security.RestAuthenticationEntryPoint;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -52,6 +53,7 @@ public class SecurityConfig {
             .exceptionHandling(ex -> ex.authenticationEntryPoint(entryPoint))
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/api/auth/**","/error").permitAll()
+                    .requestMatchers(HttpMethod.GET,"/api/posts","/api/posts/*").permitAll()
                     .anyRequest().authenticated()
             );
         return http.build();
