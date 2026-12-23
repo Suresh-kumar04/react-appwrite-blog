@@ -11,6 +11,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
@@ -56,10 +57,13 @@ public class PostController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long postId,
                         @AuthenticationPrincipal UserDetails principal){
-        postService.delete(postId,principal.getUsername());
+        boolean isAdmin = false;
+        for (GrantedAuthority authority : principal.getAuthorities()){
+            if (authority.getAuthority().equals("ROLE_ADMIN")){
+                isAdmin = true;
+                break;
+            }
+        }
+        postService.delete(postId,principal.getUsername(),isAdmin);
     }
-
-
-
-
 }

@@ -83,8 +83,13 @@ public class PostService {
     }
 
     @Transactional
-    public void delete(Long postId,String email){
-        postRepository.delete(isPostAuthor(postId,email));
+    public void delete(Long postId,String email,boolean isAdmin){
+        Post post = postRepository.findById(postId).
+                orElseThrow(()->new PostNotFoundException("post not found "+ postId) );
+        if (!isAdmin && !post.getAuthor().getEmail().equals(email)){
+            throw  new PostAccessDeniedException("You're not allowed to delete this post!");
+        }
+        postRepository.delete(post);
     }
 
     private Post isPostAuthor(Long postId,String email){

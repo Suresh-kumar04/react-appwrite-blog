@@ -6,7 +6,9 @@ info:
 http:
   method: GET
   url: http://localhost:8080/api/posts
-  auth: inherit
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5ODA0MDQxOCwiZXhwIjoxNzk4MDQxMzE4fQ.PeR-xfz3v0rREUd9R03YVBxOTDUSzRsBMLejvb2fByQ
 
 settings:
   encodeUrl: true
