@@ -45,6 +45,13 @@ public class Post {
     protected Post(){
 
     }
+    public void update(String title ,String content,String featuredImage,
+                       PostStatus status){
+        this.title = title;
+        this.content=content;
+        this.featuredImage=featuredImage;
+        this.status=status;
+    }
 
     public Post(User author, String title, String slug, String content,
                 String featuredImage, PostStatus status) {

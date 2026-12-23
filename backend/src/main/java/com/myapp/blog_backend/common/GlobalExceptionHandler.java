@@ -2,7 +2,9 @@ package com.myapp.blog_backend.common;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,18 +17,28 @@ public class GlobalExceptionHandler  {
                 HttpStatus.CONFLICT,
                 ex.getMessage()
         );
-        problemDetail.setProperty("errorCode" , "Email_already_exist");
+        problemDetail.setProperty("errorCode" , "email_already_exist");
         return problemDetail;
     }
     // thrown by @Valid in controller
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException exception){
-        String msg = exception.getBindingResult().getFieldErrors().getFirst().getDefaultMessage();
+        FieldError error = exception.getBindingResult().getFieldErrors().getFirst();
+        String msg = error.getField() + " " + error.getDefaultMessage();
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
                 msg
         );
         problemDetail.setProperty("errorCode" , "validation_failed");
+        return problemDetail;
+    }
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ProblemDetail handleUnreadableBody(HttpMessageNotReadableException exception){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "malformed request body or invalid value"
+        );
+        problemDetail.setProperty("errorCode", "invalid_request_body");
         return problemDetail;
     }
 
@@ -56,6 +68,15 @@ public class GlobalExceptionHandler  {
                 ex.getMessage()
         );
         problemDetail.setProperty("errorCode","post_not_found");
+        return problemDetail;
+    }
+    @ExceptionHandler(PostAccessDeniedException.class)
+    public ProblemDetail handlePostAccessDenied(PostAccessDeniedException ex){
+        ProblemDetail problemDetail =  ProblemDetail.forStatusAndDetail(
+                HttpStatus.FORBIDDEN,
+                ex.getMessage()
+        );
+        problemDetail.setProperty("errorCode","post_access_denied");
         return problemDetail;
     }
 }

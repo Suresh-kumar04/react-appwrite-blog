@@ -2,6 +2,7 @@ package com.myapp.blog_backend.post;
 
 import com.myapp.blog_backend.post.dto.CreatePostRequest;
 import com.myapp.blog_backend.post.dto.PostResponse;
+import com.myapp.blog_backend.post.dto.UpdatePostRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
@@ -43,5 +44,22 @@ public class PostController {
     public PostResponse getBySlug(@PathVariable String slug){
         return postService.getBySlug(slug);
     }
+
+    @PutMapping("/{postId}")
+    public PostResponse update(@PathVariable Long postId,
+                               @Valid @RequestBody UpdatePostRequest request,
+                               @AuthenticationPrincipal UserDetails principal){
+        return postService.update(postId,request,principal.getUsername());
+    }
+
+    @DeleteMapping("/{postId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long postId,
+                        @AuthenticationPrincipal UserDetails principal){
+        postService.delete(postId,principal.getUsername());
+    }
+
+
+
 
 }

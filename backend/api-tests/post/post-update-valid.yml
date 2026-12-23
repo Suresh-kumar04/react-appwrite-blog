@@ -1,0 +1,27 @@
+info:
+  name: post-update-valid
+  type: http
+  seq: 13
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/posts/22
+  body:
+    type: json
+    data: |-
+      {
+       
+        "title": "teestuppdattte",
+        "content": "updatteee",
+        "status": "ACTIVE"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5ODA0MTg1NywiZXhwIjoxNzk4MDQyNzU3fQ.hKEoiscDeNFx1Bb56cTZKH7UlTLbKGE6rAA1bPWI6M0
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

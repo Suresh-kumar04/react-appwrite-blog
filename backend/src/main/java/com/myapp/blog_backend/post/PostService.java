@@ -3,9 +3,11 @@ package com.myapp.blog_backend.post;
 import com.github.slugify.Slugify;
 import com.myapp.blog_backend.common.HtmlSanitizer;
 import com.myapp.blog_backend.common.InvalidPostException;
+import com.myapp.blog_backend.common.PostAccessDeniedException;
 import com.myapp.blog_backend.common.PostNotFoundException;
 import com.myapp.blog_backend.post.dto.CreatePostRequest;
 import com.myapp.blog_backend.post.dto.PostResponse;
+import com.myapp.blog_backend.post.dto.UpdatePostRequest;
 import com.myapp.blog_backend.user.User;
 import com.myapp.blog_backend.user.UserRepository;
 import org.springframework.data.domain.Page;
@@ -66,6 +68,32 @@ public class PostService {
             slug = base+"-"+has;
         }
         return  slug;
+    }
+    @Transactional
+    public PostResponse update(Long postId, UpdatePostRequest request,String email){
+        Post post = isPostAuthor(postId,email);
+        post.update(
+                request.title(),
+                sanitizer.sanitize(request.content()),
+                request.featuredImage(),
+                request.status()
+        );
+        postRepository.flush();//to update updatedAt field
+        return PostResponse.from(post);
+    }
+
+    @Transactional
+    public void delete(Long postId,String email){
+        postRepository.delete(isPostAuthor(postId,email));
+    }
+
+    private Post isPostAuthor(Long postId,String email){
+        Post post = postRepository.findById(postId).
+                orElseThrow(()->new PostNotFoundException("Post Not Found "+ postId));
+        if (!post.getAuthor().getEmail().equals(email)){
+            throw new PostAccessDeniedException("You're not author of this post!");
+        }
+        return post;
     }
 
 }
