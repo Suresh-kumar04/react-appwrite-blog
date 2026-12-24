@@ -1,0 +1,18 @@
+info:
+  name: post-admin-delete
+  type: http
+  seq: 15
+
+http:
+  method: DELETE
+  url: http://localhost:8080/api/posts/2
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdXJlc2g3MTI0QGdtYWlsLmNvbSIsInJvbGUiOiJST0xFX0FETUlOIiwiaWF0IjoxNzk4MTE5Njk1LCJleHAiOjE3OTgxMjA1OTV9.hRnbZvKjPOojwy7LFQvPSN2iPUhGYQndXXF5OAD0L54
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
