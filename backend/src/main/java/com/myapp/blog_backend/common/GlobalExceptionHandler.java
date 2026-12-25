@@ -79,4 +79,13 @@ public class GlobalExceptionHandler  {
         problemDetail.setProperty("errorCode","post_access_denied");
         return problemDetail;
     }
+    @ExceptionHandler(InvalidRefreshTokenException.class)
+    public ProblemDetail handleRefresh(InvalidRefreshTokenException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED,
+                ex.getMessage());
+        problem.setProperty("errorCode", "invalid_refresh_token");
+        return problem;
+    }
+    
 }

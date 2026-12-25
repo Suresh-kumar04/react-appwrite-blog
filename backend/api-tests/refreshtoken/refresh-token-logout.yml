@@ -1,0 +1,18 @@
+info:
+  name: refresh-token-logout
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/api/auth/logout
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5ODIzMTM5MywiZXhwIjoxNzk4MjMyMjkzfQ.5ks8SABLbOte2z8UcWQTf_tcespGNxo97KiB3zv9_pM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
