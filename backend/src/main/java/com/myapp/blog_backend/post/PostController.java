@@ -1,5 +1,6 @@
 package com.myapp.blog_backend.post;
 
+import com.myapp.blog_backend.common.InvalidImageException;
 import com.myapp.blog_backend.post.dto.CreatePostRequest;
 import com.myapp.blog_backend.post.dto.PostResponse;
 import com.myapp.blog_backend.post.dto.UpdatePostRequest;
@@ -11,10 +12,14 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/posts")
@@ -51,6 +56,16 @@ public class PostController {
                                @Valid @RequestBody UpdatePostRequest request,
                                @AuthenticationPrincipal UserDetails principal){
         return postService.update(postId,request,principal.getUsername());
+    }
+
+    @PutMapping(value = "/{postId}/image",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public PostResponse updateImage(@PathVariable Long postId,
+                                    @RequestParam("file") List<MultipartFile> files,
+                                    @AuthenticationPrincipal UserDetails principal){
+        if (files.size() != 1) {
+            throw new InvalidImageException("Send exactly one image");
+        }
+        return postService.updateImage(postId,files.get(0),principal.getUsername());
     }
 
     @DeleteMapping("/{postId}")

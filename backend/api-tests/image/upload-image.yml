@@ -1,0 +1,30 @@
+info:
+  name: upload-image
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/posts/9/image
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: text
+        value: ""
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /home/suresh_g/Downloads/2d1c5ae5e9d069e4a18d141a4e67d53f.jpg
+        contentType: image/jpeg
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdXJlc2g3MTI0QGdtYWlsLmNvbSIsInJvbGUiOiJST0xFX0FETUlOIiwiaWF0IjoxNzk4NDAwMjYyLCJleHAiOjE3OTg0MDExNjJ9.lLZ-a87fJ_WQPvhJOIX2qXcsKAKOhTaSsqN5m55Y6oM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

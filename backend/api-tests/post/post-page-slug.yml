@@ -5,8 +5,10 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/api/posts/santize-html
-  auth: inherit
+  url: http://localhost:8080/api/posts/test-post-4
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5ODM5OTE3OCwiZXhwIjoxNzk4NDAwMDc4fQ.XFUo6eOjXGp0JKWqoV-HUaRAzisEEsZYGSlxtXGeXo
 
 settings:
   encodeUrl: true

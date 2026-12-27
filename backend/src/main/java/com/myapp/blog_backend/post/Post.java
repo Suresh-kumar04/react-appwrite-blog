@@ -27,8 +27,11 @@ public class Post {
     @Column(nullable = false , columnDefinition = "LONGTEXT")
     private String content;
 
-    @Column(name = "featured_image")
-    private String featuredImage;
+    @Column(name = "image_public_id")
+    private String imagePublicId;
+
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false,length = 20)
@@ -45,22 +48,24 @@ public class Post {
     protected Post(){
 
     }
-    public void update(String title ,String content,String featuredImage,
-                       PostStatus status){
-        this.title = title;
-        this.content=content;
-        this.featuredImage=featuredImage;
-        this.status=status;
-    }
-
     public Post(User author, String title, String slug, String content,
-                String featuredImage, PostStatus status) {
+                PostStatus status) {
         this.author = author;
         this.title = title;
         this.slug = slug;
         this.content = content;
-        this.featuredImage = featuredImage;
         this.status = status;
+    }
+
+    public void update(String title, String content, PostStatus status) {
+        this.title = title;
+        this.content = content;
+        this.status = status;
+    }
+
+    public void changeImage(String imagePublicId, String imageUrl) {
+        this.imagePublicId = imagePublicId;
+        this.imageUrl = imageUrl;
     }
 
     public String getContent() {
@@ -87,8 +92,12 @@ public class Post {
         return slug;
     }
 
-    public String getFeaturedImage() {
-        return featuredImage;
+    public String getImagePublicId() {
+        return imagePublicId;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
     }
 
     public PostStatus getStatus() {
