@@ -1,31 +1,22 @@
 import { useEffect, useState } from 'react'
 import {Provider, useDispatch} from 'react-redux'
-import authService from './appwrite/auth';
+import { refreshSession } from "./api/client"; 
 import { login,logout } from './store/authSlice';
-import store from './store/store';
+
 import { Header } from './components';
 import { Outlet } from 'react-router-dom';
-import {Footer} from './components';
+
 
 function App() {
   const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
 
-  useEffect(()=>{
-    authService.getCurrentUser()
-    .then((userdata)=>{
-      if(userdata)
-      {dispatch(login(userdata))}
-      else{
-        dispatch(logout())
-      }
-    })
-    .finally(
-      ()=>
-      setLoading(false)
-    )
-    
-  },[])
+  useEffect(() => {
+  refreshSession()
+    .then((user) => dispatch(login(user)))
+    .catch(() => dispatch(logout()))
+    .finally(() => setLoading(false));
+}, [dispatch]);
 
 
   return !loading ? (
