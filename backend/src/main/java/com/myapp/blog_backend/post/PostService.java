@@ -150,7 +150,6 @@ public class PostService {
         return post;
     }
 
-
     public void deleteImage(String publicId){
         if (publicId == null) {
             return;//the post had no image
@@ -162,17 +161,15 @@ public class PostService {
         }
     }
 
+    @Transactional(readOnly = true)
+    public Page<PostResponse> getMine(String email,Pageable pageable){
+        return postRepository.findByAuthorEmail(email,pageable)
+                .map(PostResponse::from);
+    }
 
-
-
-
-
-
-
-
-
-
-
-
+    @Transactional(readOnly = true)
+    public PostResponse getMineById(Long postId, String email){
+        return PostResponse.from(isPostAuthor(postId,email));
+    }
 
 }

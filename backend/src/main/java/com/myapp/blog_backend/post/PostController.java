@@ -81,4 +81,5 @@ public class PostController {
         }
         postService.delete(postId,principal.getUsername(),isAdmin);
     }
+
 }

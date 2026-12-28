@@ -8,7 +8,7 @@ http:
   url: http://localhost:8080/api/posts
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzazRAZ21haWwuY29tIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc5ODM5OTE3OCwiZXhwIjoxNzk4NDAwMDc4fQ.XFUo6eOjXGp0JKWqoV-HUaRAzisEEsZYGSlxtXGeX2o
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnb2t1QGdtYWlsLmNvbSIsInJvbGUiOiJST0xFX1VTRVIiLCJpYXQiOjE3OTg0Njk2MjIsImV4cCI6MTc5ODQ3MDUyMn0.4F-pQ9fiACVDVycN_a_nBFiELVP_Dgqkrm_HftY5Ep4
 
 settings:
   encodeUrl: true

@@ -56,7 +56,7 @@ public class SecurityConfig {
                 // Spring looks for a CorsConfigurationSource bean to obtain CORS rules.
                 // CORS processing happens before authentication so that preflight
                 // OPTIONS requests can be handled without requiring a JWT.
-                .cors(Customizer.withDefaults())
+                .cors(config -> {})
             .csrf(csrf ->csrf.disable())
                             //run this                 //before this
             .addFilterBefore(jwtAuthenticationFilter , UsernamePasswordAuthenticationFilter.class)

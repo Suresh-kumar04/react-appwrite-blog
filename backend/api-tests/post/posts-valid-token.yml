@@ -10,13 +10,13 @@ http:
     type: json
     data: |-
       {
-        "title" : "test-posts",
-        "content" : "<h1>welcome from admin</h1>"
-        
+        "title" : "inactive post",
+        "content" : "<h1>welcome from admin</h1>",
+        "status" :"INACTIVE"
       }
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdXJlc2g3MTI0QGdtYWlsLmNvbSIsInJvbGUiOiJST0xFX0FETUlOIiwiaWF0IjoxNzk4NDAwMjYyLCJleHAiOjE3OTg0MDExNjJ9.lLZ-a87fJ_WQPvhJOIX2qXcsKAKOhTaSsqN5m55Y6oM
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnb2t1QGdtYWlsLmNvbSIsInJvbGUiOiJST0xFX1VTRVIiLCJpYXQiOjE3OTg0Njk2MjIsImV4cCI6MTc5ODQ3MDUyMn0.4F-pQ9fiACVDVycN_a_nBFiELVP_Dgqkrm_HftY5Ep4
 
 settings:
   encodeUrl: true

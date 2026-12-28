@@ -10,9 +10,14 @@ http:
     type: json
     data: |-
       {
-             "email" : "sk4@gmail.com",
+            "email" : "sk4@gmail.com",
            "password" : "password1fg09392"
       }
+      // {
+      //   "name":"Goku",
+      //   "email" : "goku@gmail.com",
+      //   "password":"password123"
+      // }
   auth: inherit
 
 settings:

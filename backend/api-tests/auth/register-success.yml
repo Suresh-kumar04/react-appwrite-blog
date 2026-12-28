@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "name":"filterchain tes",
-        "email" : "dummy@gmail.com",
+        "name":"Goku",
+        "email" : "goku@gmail.com",
         "password":"password123"
       }
   auth: inherit

@@ -18,4 +18,27 @@ public interface PostRepository extends JpaRepository<Post,Long> {
 
     @EntityGraph(attributePaths = "author")
     Optional<Post> findBySlugAndStatus(String slug ,PostStatus status);
+
+    @EntityGraph(attributePaths = "author")
+    Page<Post> findByAuthorEmail(String email, Pageable pageable);//for fetching inactive posts
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
